@@ -29,7 +29,18 @@ export function openHours(pitch, date) {
   const { venue } = pitch;
   if (venue.closedDays.includes(weekdayOf(date))) return [];
   const open = Number(venue.opens.slice(0, 2));
-  const close = Number(venue.closes.slice(0, 2));
+    
+  //added rule for weekendsS
+  const day = weekdayOf(date);
+
+  let closingTime = venue.closes;
+
+  if (venue.lateClose && venue.lateClose.days.includes(day)) {
+    closingTime = venue.lateClose.closes;
+  }
+
+  const close = Number(closingTime.slice(0, 2));
+
   const hours = [];
   for (let h = open; h < close; h++) hours.push(h);
   return hours;
